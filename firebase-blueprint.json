@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Movie": {
+      "title": "Movie",
+      "description": "Information about a movie or series",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "origin_name": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string" },
+        "thumb_url": { "type": "string" },
+        "poster_url": { "type": "string" },
+        "is_copyright": { "type": "boolean" },
+        "sub_docquyen": { "type": "boolean" },
+        "chieurap": { "type": "boolean" },
+        "trailer_url": { "type": "string" },
+        "time": { "type": "string" },
+        "episode_current": { "type": "string" },
+        "episode_total": { "type": "string" },
+        "quality": { "type": "string" },
+        "lang": { "type": "string" },
+        "notify": { "type": "string" },
+        "showtimes": { "type": "string" },
+        "slug": { "type": "string" },
+        "year": { "type": "integer" },
+        "view": { "type": "integer" },
+        "actor": { "type": "array", "items": { "type": "string" } },
+        "director": { "type": "array", "items": { "type": "string" } },
+        "category": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "slug": { "type": "string" } } } },
+        "country": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "slug": { "type": "string" } } } },
+        "episodes": { "type": "array", "items": { "type": "object" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comments on movies",
+      "type": "object",
+      "properties": {
+        "filmId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "votes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["filmId", "userId", "content"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "User ratings for movies",
+      "type": "object",
+      "properties": {
+        "filmId": { "type": "string" },
+        "userId": { "type": "string" },
+        "star": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["filmId", "userId", "star"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Extended user information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "gender": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "favoriteFilms": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "firestore": {
+    "movies": {
+      "schema": "Movie",
+      "description": "Collection of all movies"
+    },
+    "comments": {
+      "schema": "Comment",
+      "description": "User comments"
+    },
+    "ratings": {
+      "schema": "Rating",
+      "description": "Movie ratings"
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    }
+  }
+}
